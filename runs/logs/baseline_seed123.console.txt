@@ -1,0 +1,16 @@
+=== baseline_seed123: BanglaBERT (CE) | backbone=csebuetnlp/banglabert | device=cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 7657.03it/s]
+  epoch  1 | loss 2.5381 | train acc 0.1717 | val acc 0.4186 | val F1 0.2153 | 19s  *saved
+  epoch  2 | loss 1.2094 | train acc 0.6662 | val acc 0.8522 | val F1 0.8000 | 17s  *saved
+  epoch  3 | loss 0.4309 | train acc 0.9088 | val acc 0.9236 | val F1 0.8886 | 17s  *saved
+  epoch  4 | loss 0.2167 | train acc 0.9585 | val acc 0.9352 | val F1 0.9077 | 17s  *saved
+  epoch  5 | loss 0.1384 | train acc 0.9713 | val acc 0.9302 | val F1 0.9046 | 17s
+  epoch  6 | loss 0.1124 | train acc 0.9755 | val acc 0.9468 | val F1 0.9276 | 17s  *saved
+  epoch  7 | loss 0.0831 | train acc 0.9830 | val acc 0.9452 | val F1 0.9255 | 17s
+  epoch  8 | loss 0.0710 | train acc 0.9830 | val acc 0.9468 | val F1 0.9267 | 17s
+  epoch  9 | loss 0.0610 | train acc 0.9865 | val acc 0.9468 | val F1 0.9296 | 17s
+  epoch 10 | loss 0.0574 | train acc 0.9886 | val acc 0.9468 | val F1 0.9296 | 17s
+  best epoch 6 | TEST: clean acc 0.9587 | clean F1 0.9363 | adv acc 0.9563 | adv F1 0.9315 | worst-of-k 0.9249 | robustness 0.9954
+  wrote /kaggle/working/runs/results/baseline_seed123.json (3.2 min)

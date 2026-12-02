@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# experiment outputs: commit runs/results, runs/logs and runs/report; never model weights
+runs/checkpoints/
+*.pt
+.ipynb_checkpoints/

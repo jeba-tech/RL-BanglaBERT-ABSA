@@ -1,0 +1,13 @@
+=== mbert_seed456: mBERT (CE) | backbone=bert-base-multilingual-cased | device=cuda
+  epoch  1 | loss 2.2656 | train acc 0.2306 | val acc 0.4767 | val F1 0.3263 | 29s  *saved
+  epoch  2 | loss 0.9313 | train acc 0.6694 | val acc 0.8621 | val F1 0.8246 | 29s  *saved
+  epoch  3 | loss 0.3207 | train acc 0.9170 | val acc 0.9286 | val F1 0.9121 | 31s  *saved
+  epoch  4 | loss 0.1810 | train acc 0.9581 | val acc 0.9402 | val F1 0.9222 | 30s  *saved
+  epoch  5 | loss 0.1370 | train acc 0.9670 | val acc 0.9485 | val F1 0.9318 | 30s  *saved
+  epoch  6 | loss 0.1085 | train acc 0.9720 | val acc 0.9485 | val F1 0.9336 | 30s
+  epoch  7 | loss 0.0831 | train acc 0.9784 | val acc 0.9435 | val F1 0.9247 | 30s
+  epoch  8 | loss 0.0724 | train acc 0.9816 | val acc 0.9435 | val F1 0.9252 | 30s
+  epoch  9 | loss 0.0531 | train acc 0.9872 | val acc 0.9535 | val F1 0.9348 | 30s  *saved
+  epoch 10 | loss 0.0510 | train acc 0.9876 | val acc 0.9452 | val F1 0.9273 | 30s
+  best epoch 9 | TEST: clean acc 0.9554 | clean F1 0.9377 | adv acc 0.9479 | adv F1 0.9262 | worst-of-k 0.9044 | robustness 0.9919
+  wrote /kaggle/working/runs/results/mbert_seed456.json (5.8 min)

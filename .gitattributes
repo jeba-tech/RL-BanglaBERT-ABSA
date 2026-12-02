@@ -1,0 +1,4 @@
+# Keep every file byte-for-byte as committed (no line-ending conversion).
+# The data files are protected by SHA-256 hashes (data/dataset_version.json,
+# data/adversarial_v2/manifest.json); any conversion would break those checks.
+* -text

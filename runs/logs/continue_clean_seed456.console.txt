@@ -1,0 +1,17 @@
+=== continue_clean_seed456: BanglaBERT: continued clean fine-tuning (no perturbed data) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10154.58it/s]
+  weight transfer: 209 tensors from baseline_seed456; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9485 | val adv 0.9406 | floor 0.9385
+  epoch  1 | ce 0.0648 | ppo nan | kl 0.0101 | val clean 0.9419 | val adv 0.9397 | score 0.9408 | 15s
+  epoch  2 | ce 0.0556 | ppo nan | kl 0.0062 | val clean 0.9402 | val adv 0.9379 | score 0.9391 | 15s
+  epoch  3 | ce 0.0464 | ppo nan | kl 0.0057 | val clean 0.9402 | val adv 0.9366 | score 0.9384 | 14s
+  epoch  4 | ce 0.0432 | ppo nan | kl 0.0092 | val clean 0.9419 | val adv 0.9393 | score 0.9406 | 15s
+  epoch  5 | ce 0.0341 | ppo nan | kl 0.0113 | val clean 0.9452 | val adv 0.9429 | score 0.9440 | 15s
+  epoch  6 | ce 0.0383 | ppo nan | kl 0.0089 | val clean 0.9452 | val adv 0.9411 | score 0.9431 | 15s
+  epoch  7 | ce 0.0225 | ppo nan | kl 0.0083 | val clean 0.9435 | val adv 0.9424 | score 0.9430 | 15s
+  epoch  8 | ce 0.0270 | ppo nan | kl 0.0102 | val clean 0.9435 | val adv 0.9393 | score 0.9414 | 15s
+  early stopping after epoch 8 (patience 8)
+  best epoch 0 | TEST: clean acc 0.9471 | clean F1 0.9159 | adv acc 0.9488 | adv F1 0.9153 | worst-of-k 0.9283 | robustness 1.0000
+  wrote /kaggle/working/runs/results/continue_clean_seed456.json (2.5 min)

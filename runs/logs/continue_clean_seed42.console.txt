@@ -1,0 +1,20 @@
+=== continue_clean_seed42: BanglaBERT: continued clean fine-tuning (no perturbed data) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10743.86it/s]
+  weight transfer: 209 tensors from baseline_seed42; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9535 | val adv 0.9464 | floor 0.9435
+  epoch  1 | ce 0.0530 | ppo nan | kl 0.0069 | val clean 0.9485 | val adv 0.9415 | score 0.9450 | 15s
+  epoch  2 | ce 0.0461 | ppo nan | kl 0.0068 | val clean 0.9535 | val adv 0.9473 | score 0.9504 | 15s  *saved
+  epoch  3 | ce 0.0423 | ppo nan | kl 0.0063 | val clean 0.9585 | val adv 0.9482 | score 0.9533 | 15s  *saved
+  epoch  4 | ce 0.0332 | ppo nan | kl 0.0052 | val clean 0.9485 | val adv 0.9446 | score 0.9466 | 15s
+  epoch  5 | ce 0.0292 | ppo nan | kl 0.0068 | val clean 0.9485 | val adv 0.9451 | score 0.9468 | 15s
+  epoch  6 | ce 0.0220 | ppo nan | kl 0.0060 | val clean 0.9452 | val adv 0.9397 | score 0.9425 | 15s
+  epoch  7 | ce 0.0290 | ppo nan | kl 0.0098 | val clean 0.9502 | val adv 0.9437 | score 0.9470 | 15s
+  epoch  8 | ce 0.0370 | ppo nan | kl 0.0083 | val clean 0.9535 | val adv 0.9469 | score 0.9502 | 15s
+  epoch  9 | ce 0.0184 | ppo nan | kl 0.0085 | val clean 0.9502 | val adv 0.9437 | score 0.9470 | 15s
+  epoch 10 | ce 0.0193 | ppo nan | kl 0.0096 | val clean 0.9502 | val adv 0.9469 | score 0.9485 | 16s
+  epoch 11 | ce 0.0223 | ppo nan | kl 0.0093 | val clean 0.9468 | val adv 0.9402 | score 0.9435 | 15s
+  early stopping after epoch 11 (patience 8)
+  best epoch 3 | TEST: clean acc 0.9570 | clean F1 0.9401 | adv acc 0.9512 | adv F1 0.9287 | worst-of-k 0.9283 | robustness 0.9918
+  wrote /kaggle/working/runs/results/continue_clean_seed42.json (3.6 min)

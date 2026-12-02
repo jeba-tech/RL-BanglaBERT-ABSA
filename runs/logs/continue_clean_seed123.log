@@ -1,0 +1,25 @@
+=== continue_clean_seed123: BanglaBERT: continued clean fine-tuning (no perturbed data) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+  weight transfer: 209 tensors from baseline_seed123; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9468 | val adv 0.9442 | floor 0.9368
+  epoch  1 | ce 0.0840 | ppo nan | kl 0.0114 | val clean 0.9468 | val adv 0.9460 | score 0.9464 | 15s  *saved
+  epoch  2 | ce 0.0732 | ppo nan | kl 0.0078 | val clean 0.9468 | val adv 0.9451 | score 0.9460 | 15s
+  epoch  3 | ce 0.0604 | ppo nan | kl 0.0077 | val clean 0.9419 | val adv 0.9406 | score 0.9412 | 15s
+  epoch  4 | ce 0.0537 | ppo nan | kl 0.0113 | val clean 0.9435 | val adv 0.9437 | score 0.9436 | 15s
+  epoch  5 | ce 0.0488 | ppo nan | kl 0.0100 | val clean 0.9502 | val adv 0.9455 | score 0.9479 | 15s  *saved
+  epoch  6 | ce 0.0414 | ppo nan | kl 0.0100 | val clean 0.9485 | val adv 0.9487 | score 0.9486 | 15s  *saved
+  epoch  7 | ce 0.0367 | ppo nan | kl 0.0135 | val clean 0.9452 | val adv 0.9469 | score 0.9460 | 15s
+  epoch  8 | ce 0.0326 | ppo nan | kl 0.0133 | val clean 0.9435 | val adv 0.9469 | score 0.9452 | 15s
+  epoch  9 | ce 0.0372 | ppo nan | kl 0.0132 | val clean 0.9502 | val adv 0.9437 | score 0.9470 | 15s
+  epoch 10 | ce 0.0310 | ppo nan | kl 0.0138 | val clean 0.9535 | val adv 0.9442 | score 0.9488 | 15s  *saved
+  epoch 11 | ce 0.0338 | ppo nan | kl 0.0146 | val clean 0.9502 | val adv 0.9420 | score 0.9461 | 15s
+  epoch 12 | ce 0.0222 | ppo nan | kl 0.0157 | val clean 0.9485 | val adv 0.9469 | score 0.9477 | 15s
+  epoch 13 | ce 0.0259 | ppo nan | kl 0.0140 | val clean 0.9502 | val adv 0.9460 | score 0.9481 | 15s
+  epoch 14 | ce 0.0211 | ppo nan | kl 0.0152 | val clean 0.9502 | val adv 0.9464 | score 0.9483 | 15s
+  epoch 15 | ce 0.0243 | ppo nan | kl 0.0135 | val clean 0.9468 | val adv 0.9464 | score 0.9466 | 15s
+  epoch 16 | ce 0.0270 | ppo nan | kl 0.0142 | val clean 0.9452 | val adv 0.9446 | score 0.9449 | 15s
+  epoch 17 | ce 0.0200 | ppo nan | kl 0.0155 | val clean 0.9435 | val adv 0.9420 | score 0.9427 | 15s
+  epoch 18 | ce 0.0173 | ppo nan | kl 0.0179 | val clean 0.9485 | val adv 0.9482 | score 0.9484 | 15s
+  early stopping after epoch 18 (patience 8)
+  best epoch 10 | TEST: clean acc 0.9636 | clean F1 0.9482 | adv acc 0.9563 | adv F1 0.9352 | worst-of-k 0.9215 | robustness 0.9901
+  wrote /kaggle/working/runs/results/continue_clean_seed123.json (5.6 min)

@@ -1,0 +1,14 @@
+=== baseline_seed42: BanglaBERT (CE) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+  epoch  1 | loss 2.5356 | train acc 0.1692 | val acc 0.5000 | val F1 0.2766 | 18s  *saved
+  epoch  2 | loss 1.1206 | train acc 0.6900 | val acc 0.8472 | val F1 0.7843 | 16s  *saved
+  epoch  3 | loss 0.3890 | train acc 0.9212 | val acc 0.9319 | val F1 0.9066 | 17s  *saved
+  epoch  4 | loss 0.2013 | train acc 0.9613 | val acc 0.9452 | val F1 0.9247 | 17s  *saved
+  epoch  5 | loss 0.1264 | train acc 0.9755 | val acc 0.9402 | val F1 0.9204 | 18s
+  epoch  6 | loss 0.1044 | train acc 0.9759 | val acc 0.9485 | val F1 0.9323 | 17s  *saved
+  epoch  7 | loss 0.0777 | train acc 0.9826 | val acc 0.9468 | val F1 0.9304 | 17s
+  epoch  8 | loss 0.0703 | train acc 0.9858 | val acc 0.9485 | val F1 0.9284 | 17s
+  epoch  9 | loss 0.0544 | train acc 0.9879 | val acc 0.9535 | val F1 0.9390 | 17s  *saved
+  epoch 10 | loss 0.0485 | train acc 0.9901 | val acc 0.9518 | val F1 0.9370 | 17s
+  best epoch 9 | TEST: clean acc 0.9587 | clean F1 0.9436 | adv acc 0.9533 | adv F1 0.9294 | worst-of-k 0.9334 | robustness 0.9922
+  wrote /kaggle/working/runs/results/baseline_seed42.json (3.2 min)

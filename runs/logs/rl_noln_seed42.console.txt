@@ -1,0 +1,23 @@
+=== rl_noln_seed42: RL-BanglaBERT, no LayerNorm in heads | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 7367.48it/s]
+  weight transfer: 205 tensors from baseline_noln_seed42; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9502 | val adv 0.9429 | floor 0.9402
+  epoch  1 | ce 0.3038 | ppo 1.3865 | kl 0.0578 | val clean 0.9402 | val adv 0.9379 | score 0.9391 | 79s
+  epoch  2 | ce 0.1622 | ppo 0.2228 | kl 0.0200 | val clean 0.9419 | val adv 0.9437 | score 0.9428 | 81s
+  epoch  3 | ce 0.1140 | ppo 0.1452 | kl 0.0187 | val clean 0.9402 | val adv 0.9420 | score 0.9411 | 82s
+  epoch  4 | ce 0.0947 | ppo 0.1180 | kl 0.0212 | val clean 0.9468 | val adv 0.9460 | score 0.9464 | 82s
+  epoch  5 | ce 0.0844 | ppo 0.1105 | kl 0.0268 | val clean 0.9485 | val adv 0.9451 | score 0.9468 | 83s  *saved
+  epoch  6 | ce 0.0789 | ppo 0.1133 | kl 0.0246 | val clean 0.9518 | val adv 0.9446 | score 0.9482 | 82s  *saved
+  epoch  7 | ce 0.0832 | ppo 0.0917 | kl 0.0282 | val clean 0.9419 | val adv 0.9402 | score 0.9410 | 82s
+  epoch  8 | ce 0.0881 | ppo 0.0952 | kl 0.0261 | val clean 0.9435 | val adv 0.9344 | score 0.9389 | 82s
+  epoch  9 | ce 0.0718 | ppo 0.0962 | kl 0.0258 | val clean 0.9452 | val adv 0.9406 | score 0.9429 | 83s
+  epoch 10 | ce 0.0651 | ppo 0.0965 | kl 0.0264 | val clean 0.9419 | val adv 0.9384 | score 0.9401 | 82s
+  epoch 11 | ce 0.0607 | ppo 0.0937 | kl 0.0307 | val clean 0.9485 | val adv 0.9415 | score 0.9450 | 83s
+  epoch 12 | ce 0.0571 | ppo 0.0897 | kl 0.0306 | val clean 0.9385 | val adv 0.9353 | score 0.9369 | 82s  (below floor)
+  epoch 13 | ce 0.0500 | ppo 0.0842 | kl 0.0324 | val clean 0.9452 | val adv 0.9402 | score 0.9427 | 82s
+  epoch 14 | ce 0.0547 | ppo 0.0860 | kl 0.0329 | val clean 0.9485 | val adv 0.9437 | score 0.9461 | 83s
+  early stopping after epoch 14 (patience 8)
+  best epoch 6 | TEST: clean acc 0.9603 | clean F1 0.9427 | adv acc 0.9577 | adv F1 0.9369 | worst-of-k 0.9386 | robustness 0.9951
+  wrote /kaggle/working/runs/results/rl_noln_seed42.json (20.1 min)

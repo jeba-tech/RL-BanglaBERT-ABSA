@@ -1,189 +1,156 @@
-# RL-BanglaBERT-ABSA
-Adversarially Robust Aspect-Based Sentiment Analysis for Low-Resource Languages: A Reinforcement Learning Framework with Bangla as a Case Study
+# RL-BanglaBERT-ABSA (v2)
 
----
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18986512-blue)](https://doi.org/10.5281/zenodo.18986512)
----
-This repository contains the code, dataset, and results for my research paper on **Bangla Aspect-Based Sentiment Analysis (ABSA)**.
+Perturbation-robust aspect-based sentiment analysis (ABSA) for Bangla restaurant
+reviews, with hybrid supervised + reinforcement-learning (PPO) fine-tuning.
 
-The goal is to teach a language model to read a Bangla restaurant review and answer two questions at the same time:
-- **What aspect is being talked about?** (food quality, service, price, ambiance, or cleanliness)
-- **What is the sentiment toward that aspect?** (positive, negative, or neutral)
+The model reads a Bangla review and predicts two things at once:
+- **aspect**: ambiance, cleanliness, food quality, price or service
+- **sentiment** towards it: negative, neutral or positive
 
-The key contribution is using **Reinforcement Learning (PPO)** on top of the standard fine-tuning approach to make the model more robust — meaning it performs well even when the input text is noisy or slightly changed.
+> **v2 notice.** The first version of this code evaluated RL-BanglaBERT on
+> perturbed sentences it had been trained on, and had several other problems.
+> All v1 numbers are withdrawn. See [`CHANGES.md`](CHANGES.md) for the full list
+> and fixes; the v1 files are in [`legacy/`](legacy/README.md).
 
----
+## Results
 
+v2 results, three seeds (42, 123, 456), test set; mean ± sample SD. Every number,
+table and figure is generated from the run logs by `src/aggregate.py` into
+`runs/report/` (`tables.md`, `tables.tex`, `figures/`, `summary.json`). Nothing is
+typed in by hand.
 
-## Paper
+| Model | Clean acc | Pert. acc | Worst-of-K | Robustness |
+|---|---|---|---|---|
+| BanglaBERT (baseline) | 0.9548 ± 0.0067 | 0.9528 ± 0.0038 | 0.9289 ± 0.0043 | 0.9959 ± 0.0039 |
+| mBERT | 0.9592 ± 0.0034 | 0.9526 ± 0.0047 | 0.9113 ± 0.0104 | 0.9927 ± 0.0017 |
+| Clean-continuation control | 0.9559 ± 0.0083 | 0.9521 ± 0.0038 | 0.9261 ± 0.0039 | 0.9940 ± 0.0053 |
+| Aug-CE control (no RL) | 0.9598 ± 0.0019 | 0.9531 ± 0.0028 | 0.9283 ± 0.0034 | 0.9915 ± 0.0021 |
+| **RL-BanglaBERT** | 0.9581 ± 0.0025 | 0.9552 ± 0.0056 | 0.9317 ± 0.0059 | 0.9954 ± 0.0033 |
 
-> **"Adversarially Robust Aspect-Based Sentiment Analysis for Low-Resource Languages: A Reinforcement Learning Framework with Bangla as a Case Study"**
->
+**Main finding (negative for RL).** RL-BanglaBERT is not measurably more robust
+than the baseline or than the augmentation control that uses the same perturbed
+data with cross-entropy (worst-of-K: +0.28 points vs baseline, p = 0.60; +0.34
+points vs Aug-CE, p = 0.47, paired bootstrap; no per-seed McNemar test
+significant). The same holds on the second encoder. The encoder matters more:
+BanglaBERT is significantly more robust than Bangla-BERT (Sarker) (worst-of-K
++3.24 points, p < 0.001) and RL-BanglaBERT more robust than mBERT (+2.05 points,
+p = 0.007). Without the KL term or without the supervised step, the hybrid
+training loses clean accuracy and the selection keeps the baseline. Full tables:
+[`runs/report/tables.md`](runs/report/tables.md).
 
----
+## Evaluation protocol
 
-## Results at a Glance
+| Set | Built from | Size | Used for |
+|---|---|---|---|
+| Clean train | `train.csv` | 2,819 | training (all models) |
+| Perturbed train | train reviews | 563 (294 reviews) | training (RL-BanglaBERT, Aug-CE) |
+| Clean val / perturbed val | `val.csv` | 602 / 2,240 | checkpoint selection only |
+| Clean test | `test.csv` | 605 | final evaluation only |
+| Perturbed test | test reviews | 4,260 (586 reviews × up to 8, mean 7.3) | final evaluation only |
 
-Experiments were run with **3 random seeds (42, 123, 456)** and reported as mean ± standard deviation.
+The data are **dataset version 2** (`src/fix_dataset.py`): Unicode NFC, 19 label
+corrections, spelling fixes and 2 duplicate validation reviews removed; see
+[`data/README_data.md`](data/README_data.md). The reviews were written by the
+author from a phrase list (a controlled, semi-synthetic benchmark).
 
-| Model | Clean Accuracy | Clean F1 | Adv Accuracy | Adv F1 | Robustness |
-|---|---|---|---|---|---|
-| Baseline (BanglaBERT) | 0.9455 ± 0.0013 | 0.9725 ± 0.0007 | 0.8782 ± 0.0092 | 0.9375 ± 0.0047 | 0.9289 ± 0.0085 |
-| mBERT | 0.9410 ± 0.0047 | 0.9696 ± 0.0019 | 0.8654 ± 0.0125 | 0.9291 ± 0.0051 | 0.9197 ± 0.0177 |
-| **RL-BanglaBERT (Ours)** | **0.9493 ± 0.0016** | **0.9742 ± 0.0009** | **0.9687 ± 0.0096** | **0.9833 ± 0.0054** | **1.0204 ± 0.0117** |
+Perturbations are word-level operations in the style of EDA (Wei & Zou, 2019):
+random deletion (p = 0.10), random swap (max(1, n/8) swaps), random insertion of
+duplicated words (max(1, n/10)), and mixed (deletion p = 0.08, then one swap).
+They are **constrained to be label-preserving** (`src/perturb.py`): deletion and
+insertion only touch an allow-list of 48 label-neutral function words, and swaps
+stay within one clause and never move a negation. The generator audits every
+perturbed sentence (no aspect term or negation is ever lost).
 
-**Key finding:**
-RL-BanglaBERT is the **only model with Robustness Score > 1.0**, meaning it performs better on adversarial inputs than on clean inputs — resolving the typical accuracy-robustness trade-off.
+Metrics:
+- **joint accuracy**: aspect and sentiment both correct.
+- **joint macro-F1** over the 15 joint classes.
+- **perturbed accuracy**: mean over all perturbations.
+- **worst-of-K accuracy**: a review counts only if all of its K ≤ 8 perturbations are correct.
+- **robustness**: perturbed accuracy ÷ clean accuracy on the same reviews.
 
-| Improvement | Over Baseline | Over mBERT |
-|---|---|---|
-| Adversarial Accuracy | **+9.05 percentage points** | **+10.33 percentage points** |
-| Adversarial F1 | **+4.58 percentage points** | **+5.42 percentage points** |
+Results are reported as mean ± sample SD over seeds 42, 123 and 456. Comparisons use
+a paired bootstrap over test reviews plus exact McNemar tests.
 
----
+## Models and experiments (`src/experiments.py`)
 
-## Dataset
+Backbones:
+- **Main: BanglaBERT**, `csebuetnlp/banglabert` (Bhattacharjee et al., Findings of NAACL 2022), an
+  ELECTRA-base discriminator. Its text normalizer is required (model card) and is applied to every
+  input: `pip install git+https://github.com/csebuetnlp/normalizer` (CC BY-NC-SA 4.0, so it is
+  installed, not bundled).
+- **Second: Bangla-BERT**, `sagorsarker/bangla-bert-base` (Sarker, 2020), a BERT-base model. It is
+  used to check that the method is not specific to one encoder (experiment names start with `sagor_`).
+- **mBERT**, `bert-base-multilingual-cased`: multilingual reference.
 
-Bangla restaurant reviews collected from online food delivery platforms in Bangladesh.
-
-| Split | Samples | Used For |
-|---|---|---|
-| Train | 2,819 | Baseline + mBERT + RL-BanglaBERT |
-| Validation | 604 | All models |
-| Test | 605 | Final evaluation |
-| Adversarial | 520 | Robustness evaluation only |
-| Mixed Train | 3,339 | RL-BanglaBERT only (clean + 20% adversarial) |
-
-**5 Aspect classes:** Ambiance · Cleanliness · Food Quality · Price · Service
-
-**3 Sentiment classes:** Negative · Neutral · Positive
-
-**3 Complexity levels:** Simple · Medium · Complex
-
-
-For full dataset documentation see [`data/README_data.md`](data/README_data.md).
-
----
-
-
-## How to Reproduce the Results
-
-### Option 1 — Kaggle (Easiest, Recommended)
-
-The full experiment was run on Kaggle with GPU support.
-
-The notebook runs all three models (Baseline BanglaBERT, mBERT, RL-BanglaBERT) across all three seeds in a single execution.
-
-### Option 2 — Local Setup
-
-> **Note:** Local training requires a GPU with at least 16GB VRAM.
-> The RL training stage (20 epochs) takes approximately 3-4 hours on a single A100.
-
----
-
-
-## Seeds and Reproducibility
-
-All experiments use three fixed random seeds for statistical reliability:
-
-```python
-SEEDS = [42, 123, 456]
-```
-
-Each seed controls: Python random, NumPy, PyTorch, CUDA, and DataLoader shuffling.
-
-Results are reported as **mean ± standard deviation** across all three seeds.
-The low standard deviation (e.g., ±0.0016 for clean accuracy) confirms stable and reproducible training.
-
----
-
-## Adversarial Data Generation
-
-Adversarial samples were generated using four **word-level perturbation** techniques applied to original training samples. All perturbations are **label-preserving** — aspect and sentiment labels do not change.
-
-| Method | What It Does |
+| Name | What it is |
 |---|---|
-| Random Deletion | Removes each word with probability p=0.10 |
-| Random Swap | Swaps N random word pairs (N = max(1, len÷8)) |
-| Random Insertion | Duplicates and inserts N random words (N = max(1, len÷10)) |
-| Mixed | Applies deletion (p=0.08) then swap (N=1) together |
+| `baseline` | BanglaBERT, cross-entropy fine-tuning |
+| `mbert` | mBERT, same head and recipe |
+| `rl` | **RL-BanglaBERT**: from `baseline`; CE on clean batches + PPO on perturbed batches, KL(π_ref ‖ π_θ) to the frozen baseline |
+| `aug_ce` | control: same as `rl` but CE instead of PPO on perturbed batches (is it the RL, or the data?) |
+| `continue_clean` | control: same extra training, no perturbed data |
+| `rl_no_kl`, `rl_ppo_only`, `rl_noln` (+`baseline_noln`) | ablations |
+| `sagor_baseline`, `sagor_rl`, `sagor_aug_ce` | the core comparison repeated on Bangla-BERT (Sarker) |
 
-To generate adversarial data:
-```bash
-python src/adversarial_generation.py
-```
+Plans (`run_all.py --plan`): `core`, `all` (main backbone with controls and ablations), and `full`
+(`all` + the second backbone; used for the paper).
 
+Architecture: [`figures/fig_architecture.png`](figures/fig_architecture.png).
 
----
+The full hyperparameter list is `DEFAULTS` in `src/run_experiment.py`.
+- Supervised runs: 10 epochs, lr 1e-5, batch 16, AdamW (weight decay 0.01), 10% warmup, gradient clip 1.0.
+- Hybrid runs: up to 20 epochs, lr 5e-6, batch 32, KL weight 0.4.
+- PPO: clip ε 0.1, 4 PPO epochs per rollout, value coefficient 0.5, entropy coefficient 0.01.
+- Early stopping: patience 8.
 
-## Training Details
+## Reproduce
 
-| Hyperparameter | Baseline / mBERT | RL-BanglaBERT |
-|---|---|---|
-| Base model | BanglaBERT / mBERT | BanglaBERT |
-| Epochs | 10 / 5 | 20 |
-| Learning rate | 2e-5 | 5e-6 |
-| Batch size | 32 | 32 |
-| PPO clip ε | — | 0.1 |
-| KL coefficient λ | — | 0.4 |
-| Clean scale | — | 1.8 |
-| Adversarial scale | — | 1.2 |
-| Clean acc floor | — | 0.9254 |
-| Best checkpoint | Epoch with best val F1 | Epoch 15 (combined score 1.2518) |
+**On Kaggle (GPU):** open `notebook/rl_banglabert_v2_kaggle.ipynb` and follow the
+first cell (accelerator **GPU T4 x2**: two runs execute in parallel). One seed per notebook.
+The notebook is generated by `notebook/_make_notebook.py`.
 
----
-## Requirements
-
-```
-torch>=2.0.0
-transformers>=4.35.0
-datasets>=2.14.0
-scikit-learn>=1.3.0
-pandas>=2.0.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-tqdm>=4.65.0
-```
-
-Install all with:
+**Anywhere with a GPU:**
 ```bash
 pip install -r requirements.txt
+pip install git+https://github.com/csebuetnlp/normalizer   # BanglaBERT text normalizer
+python src/build_adversarial.py --data_dir data      # optional: re-creates data/adversarial_v2 (hash-checked)
+python src/run_all.py --plan full --seeds 42 123 456 --data_dir data --out_dir runs
+python src/aggregate.py --runs_dir runs              # tables, statistics, figures -> runs/report/
+python src/dataset_stats.py --data_dir data          # dataset tables -> data/dataset_statistics.*
+```
+Runs are resumable: finished runs are skipped.
+
+**Smoke test (CPU; tiny random model, numbers meaningless):**
+```bash
+python src/run_all.py --plan full --seeds 42 --out_dir runs_smoke --smoke
 ```
 
----
-
-
-## Pre-trained Models Used
-
-| Model | Source | Purpose |
-|---|---|---|
-| BanglaBERT | [sagorsarker/bangla-bert-base](https://huggingface.co/sagorsarker/bangla-bert-base) | Backbone for Baseline and RL model |
-| mBERT | [bert-base-multilingual-cased](https://huggingface.co/bert-base-multilingual-cased) | Multilingual comparison baseline |
-
-Both models are downloaded automatically via HuggingFace `transformers` when the notebook runs.
-
----
+## Repository layout
+```
+data/processed_data/      clean train/val/test splits + label mappings
+data/adversarial_v2/      perturbed train/val/test sets + manifest (seed, counts, hashes, leakage checks)
+data/dataset_statistics.* dataset tables for the paper (generated)
+src/                      all code (see module docstrings)
+notebook/                 Kaggle runner
+figures/                  architecture diagram (generated)
+legacy/                   v1 files (do not use)
+```
 
 ## Citation
-
-If you use this code or dataset in your research, please cite:
-
 ```bibtex
-@article{fawjia2025rlbanglabert,
-  title   = {Adversarially Robust Aspect-Based Sentiment Analysis for Low-Resource Languages: A Reinforcement Learning Framework with Bangla as a Case Study},
-  author  = {Fawjia, Jeba},
-  journal = {Under Review},
-  year    = {2025},
-  doi     = {10.5281/zenodo.18986512}
-  url     = {https://doi.org/10.5281/zenodo.18986512}
+@misc{fawjia2026rlbanglabert,
+  title  = {Adversarially Robust Aspect-Based Sentiment Analysis for Low-Resource Languages:
+            A Reinforcement Learning Framework with Bangla as a Case Study},
+  author = {Fawjia, Jeba},
+  year   = {2026},
+  note   = {Code and data, version 2.0.0},
+  doi    = {10.5281/zenodo.18986511},
+  url    = {https://doi.org/10.5281/zenodo.18986511}
 }
 ```
----
+The DOI is the Zenodo concept DOI: it always leads to the latest version of the
+code and data. The paper is on SSRN (abstract 6491060, revised version):
+<https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6491060>.
 
 ## License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
-*Last updated: March 2026*
+MIT — see [LICENSE](LICENSE).

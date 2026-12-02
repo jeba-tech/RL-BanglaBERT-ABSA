@@ -1,0 +1,25 @@
+=== sagor_rl_seed456: RL-Bangla-BERT (Sarker) (CE + PPO) | backbone=sagorsarker/bangla-bert-base | device=cuda
+  weight transfer: 211 tensors from sagor_baseline_seed456; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9419 | val adv 0.9353 | floor 0.9319
+  epoch  1 | ce 0.1353 | ppo 0.3626 | kl 0.0423 | val clean 0.9352 | val adv 0.9263 | score 0.9308 | 129s
+  epoch  2 | ce 0.0903 | ppo 0.0715 | kl 0.0215 | val clean 0.9402 | val adv 0.9335 | score 0.9368 | 129s
+  epoch  3 | ce 0.0644 | ppo 0.0591 | kl 0.0149 | val clean 0.9435 | val adv 0.9362 | score 0.9398 | 131s  *saved
+  epoch  4 | ce 0.0732 | ppo 0.0473 | kl 0.0119 | val clean 0.9385 | val adv 0.9339 | score 0.9362 | 130s
+  epoch  5 | ce 0.0626 | ppo 0.0413 | kl 0.0168 | val clean 0.9435 | val adv 0.9326 | score 0.9381 | 130s
+  epoch  6 | ce 0.0465 | ppo 0.0377 | kl 0.0093 | val clean 0.9402 | val adv 0.9348 | score 0.9375 | 130s
+  epoch  7 | ce 0.0456 | ppo 0.0321 | kl 0.0117 | val clean 0.9435 | val adv 0.9348 | score 0.9392 | 131s
+  epoch  8 | ce 0.0429 | ppo 0.0387 | kl 0.0085 | val clean 0.9319 | val adv 0.9290 | score 0.9305 | 131s
+  epoch  9 | ce 0.0392 | ppo 0.0220 | kl 0.0148 | val clean 0.9352 | val adv 0.9375 | score 0.9364 | 130s
+  epoch 10 | ce 0.0350 | ppo 0.0302 | kl 0.0128 | val clean 0.9452 | val adv 0.9353 | score 0.9402 | 130s  *saved
+  epoch 11 | ce 0.0288 | ppo 0.0188 | kl 0.0096 | val clean 0.9452 | val adv 0.9393 | score 0.9422 | 130s  *saved
+  epoch 12 | ce 0.0277 | ppo 0.0248 | kl 0.0100 | val clean 0.9302 | val adv 0.9290 | score 0.9296 | 131s  (below floor)
+  epoch 13 | ce 0.0278 | ppo 0.0209 | kl 0.0115 | val clean 0.9435 | val adv 0.9379 | score 0.9407 | 129s
+  epoch 14 | ce 0.0227 | ppo 0.0299 | kl 0.0123 | val clean 0.9352 | val adv 0.9277 | score 0.9314 | 130s
+  epoch 15 | ce 0.0214 | ppo 0.0171 | kl 0.0128 | val clean 0.9435 | val adv 0.9339 | score 0.9387 | 130s
+  epoch 16 | ce 0.0198 | ppo 0.0217 | kl 0.0115 | val clean 0.9402 | val adv 0.9353 | score 0.9377 | 130s
+  epoch 17 | ce 0.0251 | ppo 0.0171 | kl 0.0164 | val clean 0.9419 | val adv 0.9366 | score 0.9392 | 130s
+  epoch 18 | ce 0.0151 | ppo 0.0283 | kl 0.0133 | val clean 0.9435 | val adv 0.9344 | score 0.9389 | 130s
+  epoch 19 | ce 0.0147 | ppo 0.0193 | kl 0.0139 | val clean 0.9435 | val adv 0.9384 | score 0.9410 | 130s
+  early stopping after epoch 19 (patience 8)
+  best epoch 11 | TEST: clean acc 0.9653 | clean F1 0.9558 | adv acc 0.9512 | adv F1 0.9349 | worst-of-k 0.9078 | robustness 0.9848
+  wrote /kaggle/working/runs/results/sagor_rl_seed456.json (43.3 min)

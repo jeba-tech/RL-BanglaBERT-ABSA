@@ -1,0 +1,33 @@
+{
+ "dataset_version": 2,
+ "generator": "src/fix_dataset.py",
+ "reviews_v1": 4028,
+ "reviews_v2": 4026,
+ "split_sizes_v2": {
+  "train": 2819,
+  "val": 602,
+  "test": 605
+ },
+ "removed_duplicates": [
+  1725,
+  2668
+ ],
+ "texts_changed": 1727,
+ "labels_changed": 19,
+ "aspect_changes": 19,
+ "sentiment_changes": 6,
+ "changes_by_kind": {
+  "unicode NFC": 1649,
+  "spelling": 94,
+  "label correction": 25,
+  "whitespace": 17,
+  "duplicate removed": 2
+ },
+ "sha256": {
+  "ABSA_Cleaned_Original_Raw_Data.csv": "6452cc07cb5bb2627f0ad97ac44f6754ffc4c834018edbf7d875476dabd93e43",
+  "train.csv": "9bb993a23467baa9be726a72914fe3d12d1cc488c151addf9651d69159008f6f",
+  "val.csv": "f5ae10b6b9bb64ef353086d25641977b7ac11e74781b05c8b75dbe7ac195d72c",
+  "test.csv": "cf052d1163ad653ae13d4b975f7d3dffcd6debb6736ef11cca1146ef6620c9ca",
+  "dataset_changes_v2.csv": "cd5fc7bbe0f2cc10df6ab51a926c907534843594a191943e79e1d7eeb6892965"
+ }
+}

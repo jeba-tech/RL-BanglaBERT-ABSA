@@ -1,0 +1,18 @@
+=== rl_no_kl_seed123: RL-BanglaBERT without KL | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+  weight transfer: 209 tensors from baseline_seed123; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9468 | val adv 0.9442 | floor 0.9368
+  epoch  1 | ce 0.2849 | ppo 1.2146 | kl 0.0000 | val clean 0.9319 | val adv 0.9272 | score 0.9296 | 63s  (below floor)
+  epoch  2 | ce 0.1608 | ppo 0.1420 | kl 0.0000 | val clean 0.9369 | val adv 0.9326 | score 0.9347 | 63s
+  epoch  3 | ce 0.1167 | ppo 0.0868 | kl 0.0000 | val clean 0.9518 | val adv 0.9482 | score 0.9500 | 63s  *saved
+  epoch  4 | ce 0.0938 | ppo 0.0787 | kl 0.0000 | val clean 0.9385 | val adv 0.9304 | score 0.9344 | 63s
+  epoch  5 | ce 0.0765 | ppo 0.0496 | kl 0.0000 | val clean 0.9352 | val adv 0.9339 | score 0.9346 | 63s  (below floor)
+  epoch  6 | ce 0.0757 | ppo 0.0364 | kl 0.0000 | val clean 0.9435 | val adv 0.9437 | score 0.9436 | 63s
+  epoch  7 | ce 0.0563 | ppo 0.0206 | kl 0.0000 | val clean 0.9419 | val adv 0.9379 | score 0.9399 | 63s
+  epoch  8 | ce 0.0488 | ppo 0.0200 | kl 0.0000 | val clean 0.9352 | val adv 0.9304 | score 0.9328 | 64s  (below floor)
+  epoch  9 | ce 0.0584 | ppo 0.0247 | kl 0.0000 | val clean 0.9219 | val adv 0.9116 | score 0.9168 | 63s  (below floor)
+  epoch 10 | ce 0.0426 | ppo 0.0251 | kl 0.0000 | val clean 0.9468 | val adv 0.9366 | score 0.9417 | 63s
+  epoch 11 | ce 0.0305 | ppo 0.0074 | kl 0.0000 | val clean 0.9319 | val adv 0.9228 | score 0.9273 | 63s  (below floor)
+  early stopping after epoch 11 (patience 8)
+  best epoch 3 | TEST: clean acc 0.9537 | clean F1 0.9395 | adv acc 0.9531 | adv F1 0.9341 | worst-of-k 0.9283 | robustness 0.9973
+  wrote /kaggle/working/runs/results/rl_no_kl_seed123.json (12.3 min)

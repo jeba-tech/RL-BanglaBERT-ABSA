@@ -1,0 +1,19 @@
+=== sagor_aug_ce_seed42: Bangla-BERT (Sarker): augmentation control (CE on perturbed data, no RL) | backbone=sagorsarker/bangla-bert-base | device=cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2672.22it/s]
+  weight transfer: 211 tensors from sagor_baseline_seed42; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9402 | val adv 0.9313 | floor 0.9302
+  epoch  1 | ce 0.0613 | ppo nan | kl 0.0180 | val clean 0.9369 | val adv 0.9321 | score 0.9345 | 50s
+  epoch  2 | ce 0.0491 | ppo nan | kl 0.0227 | val clean 0.9385 | val adv 0.9290 | score 0.9338 | 51s
+  epoch  3 | ce 0.0400 | ppo nan | kl 0.0226 | val clean 0.9385 | val adv 0.9313 | score 0.9349 | 52s
+  epoch  4 | ce 0.0364 | ppo nan | kl 0.0214 | val clean 0.9419 | val adv 0.9402 | score 0.9410 | 52s  *saved
+  epoch  5 | ce 0.0296 | ppo nan | kl 0.0190 | val clean 0.9452 | val adv 0.9290 | score 0.9371 | 52s
+  epoch  6 | ce 0.0230 | ppo nan | kl 0.0227 | val clean 0.9369 | val adv 0.9344 | score 0.9356 | 52s
+  epoch  7 | ce 0.0243 | ppo nan | kl 0.0196 | val clean 0.9468 | val adv 0.9348 | score 0.9408 | 52s
+  epoch  8 | ce 0.0274 | ppo nan | kl 0.0209 | val clean 0.9402 | val adv 0.9362 | score 0.9382 | 52s
+  epoch  9 | ce 0.0227 | ppo nan | kl 0.0209 | val clean 0.9435 | val adv 0.9313 | score 0.9374 | 53s
+  epoch 10 | ce 0.0178 | ppo nan | kl 0.0221 | val clean 0.9419 | val adv 0.9277 | score 0.9348 | 53s
+  epoch 11 | ce 0.0155 | ppo nan | kl 0.0207 | val clean 0.9402 | val adv 0.9353 | score 0.9377 | 52s
+  epoch 12 | ce 0.0130 | ppo nan | kl 0.0219 | val clean 0.9435 | val adv 0.9348 | score 0.9392 | 53s
+  early stopping after epoch 12 (patience 8)
+  best epoch 4 | TEST: clean acc 0.9570 | clean F1 0.9396 | adv acc 0.9427 | adv F1 0.9229 | worst-of-k 0.8942 | robustness 0.9847
+  wrote /kaggle/working/runs/results/sagor_aug_ce_seed42.json (11.9 min)

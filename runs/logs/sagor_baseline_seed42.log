@@ -1,0 +1,13 @@
+=== sagor_baseline_seed42: Bangla-BERT (Sarker) (CE) | backbone=sagorsarker/bangla-bert-base | device=cuda
+  epoch  1 | loss 2.2038 | train acc 0.2902 | val acc 0.5897 | val F1 0.4490 | 24s  *saved
+  epoch  2 | loss 0.8875 | train acc 0.7418 | val acc 0.8206 | val F1 0.7747 | 24s  *saved
+  epoch  3 | loss 0.4009 | train acc 0.8982 | val acc 0.8987 | val F1 0.8753 | 24s  *saved
+  epoch  4 | loss 0.2519 | train acc 0.9361 | val acc 0.9219 | val F1 0.8939 | 24s  *saved
+  epoch  5 | loss 0.1604 | train acc 0.9596 | val acc 0.9269 | val F1 0.9031 | 24s  *saved
+  epoch  6 | loss 0.1218 | train acc 0.9702 | val acc 0.9336 | val F1 0.9008 | 24s  *saved
+  epoch  7 | loss 0.0941 | train acc 0.9794 | val acc 0.9319 | val F1 0.9109 | 24s
+  epoch  8 | loss 0.0827 | train acc 0.9823 | val acc 0.9402 | val F1 0.9166 | 24s  *saved
+  epoch  9 | loss 0.0728 | train acc 0.9826 | val acc 0.9385 | val F1 0.9146 | 24s
+  epoch 10 | loss 0.0593 | train acc 0.9855 | val acc 0.9402 | val F1 0.9145 | 24s
+  best epoch 8 | TEST: clean acc 0.9554 | clean F1 0.9359 | adv acc 0.9437 | adv F1 0.9218 | worst-of-k 0.8908 | robustness 0.9875
+  wrote /kaggle/working/runs/results/sagor_baseline_seed42.json (4.6 min)

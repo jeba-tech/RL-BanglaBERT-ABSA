@@ -1,0 +1,26 @@
+=== rl_seed456: RL-BanglaBERT (CE + PPO) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+  weight transfer: 209 tensors from baseline_seed456; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9485 | val adv 0.9406 | floor 0.9385
+  epoch  1 | ce 0.2332 | ppo 1.0284 | kl 0.0893 | val clean 0.9435 | val adv 0.9429 | score 0.9432 | 74s
+  epoch  2 | ce 0.1508 | ppo 0.1012 | kl 0.0472 | val clean 0.9385 | val adv 0.9384 | score 0.9385 | 74s
+  epoch  3 | ce 0.1053 | ppo 0.0628 | kl 0.0290 | val clean 0.9385 | val adv 0.9353 | score 0.9369 | 76s
+  epoch  4 | ce 0.0839 | ppo 0.0527 | kl 0.0224 | val clean 0.9435 | val adv 0.9429 | score 0.9432 | 75s
+  epoch  5 | ce 0.0843 | ppo 0.0486 | kl 0.0236 | val clean 0.9336 | val adv 0.9232 | score 0.9284 | 75s  (below floor)
+  epoch  6 | ce 0.0636 | ppo 0.0332 | kl 0.0145 | val clean 0.9419 | val adv 0.9304 | score 0.9361 | 75s
+  epoch  7 | ce 0.0481 | ppo 0.0306 | kl 0.0142 | val clean 0.9419 | val adv 0.9397 | score 0.9408 | 75s
+  epoch  8 | ce 0.0481 | ppo 0.0283 | kl 0.0108 | val clean 0.9502 | val adv 0.9464 | score 0.9483 | 75s  *saved
+  epoch  9 | ce 0.0479 | ppo 0.0285 | kl 0.0104 | val clean 0.9485 | val adv 0.9469 | score 0.9477 | 75s
+  epoch 10 | ce 0.0393 | ppo 0.0224 | kl 0.0105 | val clean 0.9452 | val adv 0.9388 | score 0.9420 | 75s
+  epoch 11 | ce 0.0323 | ppo 0.0277 | kl 0.0105 | val clean 0.9402 | val adv 0.9362 | score 0.9382 | 75s
+  epoch 12 | ce 0.0315 | ppo 0.0319 | kl 0.0111 | val clean 0.9518 | val adv 0.9455 | score 0.9487 | 76s  *saved
+  epoch 13 | ce 0.0239 | ppo 0.0149 | kl 0.0106 | val clean 0.9452 | val adv 0.9437 | score 0.9445 | 76s
+  epoch 14 | ce 0.0280 | ppo 0.0134 | kl 0.0114 | val clean 0.9452 | val adv 0.9460 | score 0.9456 | 76s
+  epoch 15 | ce 0.0220 | ppo 0.0216 | kl 0.0124 | val clean 0.9419 | val adv 0.9433 | score 0.9426 | 75s
+  epoch 16 | ce 0.0237 | ppo 0.0157 | kl 0.0106 | val clean 0.9452 | val adv 0.9464 | score 0.9458 | 75s
+  epoch 17 | ce 0.0257 | ppo 0.0197 | kl 0.0109 | val clean 0.9468 | val adv 0.9406 | score 0.9437 | 75s
+  epoch 18 | ce 0.0259 | ppo 0.0200 | kl 0.0120 | val clean 0.9485 | val adv 0.9437 | score 0.9461 | 75s
+  epoch 19 | ce 0.0186 | ppo 0.0259 | kl 0.0156 | val clean 0.9518 | val adv 0.9500 | score 0.9509 | 75s  *saved
+  epoch 20 | ce 0.0189 | ppo 0.0159 | kl 0.0117 | val clean 0.9468 | val adv 0.9429 | score 0.9449 | 75s
+  best epoch 19 | TEST: clean acc 0.9554 | clean F1 0.9388 | adv acc 0.9507 | adv F1 0.9298 | worst-of-k 0.9283 | robustness 0.9948
+  wrote /kaggle/working/runs/results/rl_seed456.json (26.3 min)

@@ -1,0 +1,19 @@
+=== aug_ce_seed42: BanglaBERT: augmentation control (CE on perturbed data, no RL) | backbone=csebuetnlp/banglabert | device=cuda
+  text normalizer: csebuetnlp/normalizer (default settings) (32 of 11089 texts changed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 11961.35it/s]
+  weight transfer: 209 tensors from baseline_seed42; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9535 | val adv 0.9464 | floor 0.9435
+  epoch  1 | ce 0.0480 | ppo nan | kl 0.0111 | val clean 0.9535 | val adv 0.9482 | score 0.9509 | 31s  *saved
+  epoch  2 | ce 0.0339 | ppo nan | kl 0.0109 | val clean 0.9551 | val adv 0.9469 | score 0.9510 | 30s  *saved
+  epoch  3 | ce 0.0263 | ppo nan | kl 0.0111 | val clean 0.9502 | val adv 0.9446 | score 0.9474 | 31s
+  epoch  4 | ce 0.0239 | ppo nan | kl 0.0101 | val clean 0.9468 | val adv 0.9402 | score 0.9435 | 31s
+  epoch  5 | ce 0.0262 | ppo nan | kl 0.0116 | val clean 0.9502 | val adv 0.9442 | score 0.9472 | 31s
+  epoch  6 | ce 0.0205 | ppo nan | kl 0.0121 | val clean 0.9502 | val adv 0.9406 | score 0.9454 | 31s
+  epoch  7 | ce 0.0171 | ppo nan | kl 0.0115 | val clean 0.9468 | val adv 0.9446 | score 0.9457 | 31s
+  epoch  8 | ce 0.0160 | ppo nan | kl 0.0125 | val clean 0.9468 | val adv 0.9415 | score 0.9442 | 31s
+  epoch  9 | ce 0.0141 | ppo nan | kl 0.0129 | val clean 0.9468 | val adv 0.9429 | score 0.9449 | 31s
+  epoch 10 | ce 0.0139 | ppo nan | kl 0.0138 | val clean 0.9435 | val adv 0.9366 | score 0.9401 | 31s
+  early stopping after epoch 10 (patience 8)
+  best epoch 2 | TEST: clean acc 0.9587 | clean F1 0.9370 | adv acc 0.9528 | adv F1 0.9251 | worst-of-k 0.9283 | robustness 0.9917
+  wrote /kaggle/working/runs/results/aug_ce_seed42.json (5.9 min)

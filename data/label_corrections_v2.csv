@@ -1,0 +1,20 @@
+﻿review_id,split,complexity,old_aspect,old_sentiment,new_aspect,new_sentiment,reason,text
+1,train,simple,price,positive,ambiance,positive,talks only about the ambiance (পরিবেশ),মনোরম পরিবেশ ছিল। 
+3,train,medium,price,positive,food_quality,positive,talks about the food (খাবার ছিল মজাদার); could also be neutral,"খাবার ছিল মজাদার, তবে আরও ভালো বিকল্প থাকতে পারত। "
+5,train,simple,price,positive,service,negative,service quality was poor (সেবার মান ছিল নিম্নমানের),"যদিও আরও ভালো হতে পারত, তবুও সেবার মান ছিল নিম্নমানের। "
+8,train,mixed,service,positive,food_quality,negative,the cooking was bland (রান্না নিরস),"সব মিলিয়ে রান্না নিরস লেগেছে, তাছাড়া রাশ আওয়ার ছিল। "
+10,train,medium,food_quality,positive,ambiance,positive,the opinion is about the ambiance (পরিবেশ পছন্দসই),"পরিবারের সবাই পছন্দ করেছে এবং পরিবেশ পছন্দসই, বুকিং করে গিয়েছিলাম। "
+11,train,simple,cleanliness,neutral,ambiance,positive,ambiance excellent (পরিবেশ বেশ চমৎকার); cleanliness not mentioned,সব মিলিয়ে পরিবেশ বেশ চমৎকার ছিল এবং কর্মচারীরা বেশ অভিজ্ঞ।
+13,val,complex,cleanliness,negative,food_quality,positive,"food excellent, price acceptable; cleanliness not mentioned",এখানে খাবারের মান চমৎকার। গ্রহণযোগ্য দাম পেয়েছি।
+39,train,medium,price,positive,service,positive,behaviour praiseworthy (ব্যবহার প্রশংসনীয়),"দ্বিতীয়বার গিয়েছি, ব্যবহার প্রশংসনীয়।"
+103,train,complex,price,positive,food_quality,negative,food quality was not very good,"আমাদের অভিজ্ঞতা অনুযায়ী খাবারের মান খুব একটা ভালো ছিল না, যদিও সেখানে অভিজ্ঞ শেফ আছেন বলে মনে হয়।"
+186,train,simple,service,positive,ambiance,positive,pleasant weather/atmosphere (মনোরম আবহাওয়া),মনোরম আবহাওয়া পেয়েছি।
+438,train,medium,service,negative,food_quality,negative,food quality was low (because of rush hour); keep service only if you meant the rush,রাশ আওয়ার হওয়ায় খাবারের মান নিম্নমানের ছিল।
+448,train,simple,service,neutral,ambiance,neutral,ambiance passable (পরিবেশ মোটামুটি চলনসই),পরিবেশ মোটামুটি চলনসই।
+805,val,complex,price,positive,service,positive,serving was the best (পরিবেশন সেরা),"শুক্রবার সন্ধ্যায় গিয়েছিলাম, পরিবেশন সেরা ছিল এবং সবাই পছন্দ করেছে।"
+806,train,medium,price,positive,food_quality,positive,"food good, everything else bad; price not mentioned",খাবার ভালো হলেও অন্য সবকিছু ছিল বাজে।
+811,train,medium,price,positive,food_quality,positive,food was tasty (খাবার বেশ সুস্বাদু),নতুন রেস্টুরেন্ট হিসেবে খাবার বেশ সুস্বাদু লেগেছে।
+1788,train,complex,price,positive,ambiance,positive,ambiance excellent (পরিবেশ চমৎকার),"পরিবেশ চমৎকার, আমি অবশ্যই আবার যাব।"
+1789,train,medium,ambiance,positive,cleanliness,positive,the positive opinion is about cleanliness (পরিচ্ছন্নতা সুন্দর); service is average,কর্মচারীদের ব্যবহার গড়পড়তা হলেও পরিচ্ছন্নতা সুন্দর ছিল।
+1981,train,complex,service,positive,food_quality,negative,"food not cooked properly, experience bad","অনেকদিন পর গিয়েছিলাম, তবে ঠিকমতো রান্না না হওয়ায় অভিজ্ঞতা বিস্ময়করভাবে খারাপ ছিল।"
+2146,train,complex,ambiance,positive,food_quality,positive,the food was tasty (খাদ্যটা মজাদার),"দ্বিতীয়বার গিয়েছি এবং খাদ্যটা মজাদার, অপেক্ষা করতে হয়নি বেশি।"

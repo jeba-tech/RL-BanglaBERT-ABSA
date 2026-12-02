@@ -1,0 +1,15 @@
+=== sagor_baseline_seed123: Bangla-BERT (Sarker) (CE) | backbone=sagorsarker/bangla-bert-base | device=cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2241.11it/s]
+  epoch  1 | loss 2.2756 | train acc 0.2636 | val acc 0.5449 | val F1 0.3836 | 24s  *saved
+  epoch  2 | loss 0.9099 | train acc 0.7244 | val acc 0.8256 | val F1 0.7629 | 24s  *saved
+  epoch  3 | loss 0.4248 | train acc 0.8883 | val acc 0.8920 | val F1 0.8479 | 24s  *saved
+  epoch  4 | loss 0.2527 | train acc 0.9372 | val acc 0.9319 | val F1 0.9113 | 24s  *saved
+  epoch  5 | loss 0.1669 | train acc 0.9613 | val acc 0.9319 | val F1 0.9060 | 24s
+  epoch  6 | loss 0.1196 | train acc 0.9709 | val acc 0.9319 | val F1 0.9028 | 24s
+  epoch  7 | loss 0.0927 | train acc 0.9794 | val acc 0.9369 | val F1 0.9128 | 24s  *saved
+  epoch  8 | loss 0.0802 | train acc 0.9819 | val acc 0.9402 | val F1 0.9179 | 24s  *saved
+  epoch  9 | loss 0.0681 | train acc 0.9840 | val acc 0.9402 | val F1 0.9164 | 24s
+  epoch 10 | loss 0.0597 | train acc 0.9858 | val acc 0.9385 | val F1 0.9145 | 24s
+  best epoch 8 | TEST: clean acc 0.9620 | clean F1 0.9508 | adv acc 0.9484 | adv F1 0.9327 | worst-of-k 0.9010 | robustness 0.9853
+  wrote /kaggle/working/runs/results/sagor_baseline_seed123.json (4.6 min)

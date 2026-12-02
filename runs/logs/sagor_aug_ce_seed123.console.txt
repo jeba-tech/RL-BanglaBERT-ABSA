@@ -1,0 +1,24 @@
+=== sagor_aug_ce_seed123: Bangla-BERT (Sarker): augmentation control (CE on perturbed data, no RL) | backbone=sagorsarker/bangla-bert-base | device=cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2552.37it/s]
+  weight transfer: 211 tensors from sagor_baseline_seed123; new: ['value_head.0.weight', 'value_head.0.bias', 'value_head.3.weight', 'value_head.3.bias']
+  epoch  0 | val clean 0.9402 | val adv 0.9321 | floor 0.9302
+  epoch  1 | ce 0.0720 | ppo nan | kl 0.0211 | val clean 0.9402 | val adv 0.9326 | score 0.9364 | 48s  *saved
+  epoch  2 | ce 0.0472 | ppo nan | kl 0.0215 | val clean 0.9402 | val adv 0.9344 | score 0.9373 | 48s  *saved
+  epoch  3 | ce 0.0404 | ppo nan | kl 0.0212 | val clean 0.9435 | val adv 0.9295 | score 0.9365 | 48s
+  epoch  4 | ce 0.0352 | ppo nan | kl 0.0213 | val clean 0.9468 | val adv 0.9362 | score 0.9415 | 48s  *saved
+  epoch  5 | ce 0.0333 | ppo nan | kl 0.0200 | val clean 0.9352 | val adv 0.9259 | score 0.9306 | 48s
+  epoch  6 | ce 0.0247 | ppo nan | kl 0.0242 | val clean 0.9452 | val adv 0.9366 | score 0.9409 | 48s
+  epoch  7 | ce 0.0246 | ppo nan | kl 0.0237 | val clean 0.9452 | val adv 0.9335 | score 0.9393 | 48s
+  epoch  8 | ce 0.0227 | ppo nan | kl 0.0227 | val clean 0.9402 | val adv 0.9344 | score 0.9373 | 48s
+  epoch  9 | ce 0.0203 | ppo nan | kl 0.0234 | val clean 0.9468 | val adv 0.9406 | score 0.9437 | 48s  *saved
+  epoch 10 | ce 0.0185 | ppo nan | kl 0.0250 | val clean 0.9385 | val adv 0.9330 | score 0.9358 | 48s
+  epoch 11 | ce 0.0175 | ppo nan | kl 0.0218 | val clean 0.9402 | val adv 0.9362 | score 0.9382 | 48s
+  epoch 12 | ce 0.0157 | ppo nan | kl 0.0246 | val clean 0.9435 | val adv 0.9379 | score 0.9407 | 48s
+  epoch 13 | ce 0.0163 | ppo nan | kl 0.0226 | val clean 0.9468 | val adv 0.9362 | score 0.9415 | 48s
+  epoch 14 | ce 0.0144 | ppo nan | kl 0.0240 | val clean 0.9435 | val adv 0.9379 | score 0.9407 | 48s
+  epoch 15 | ce 0.0125 | ppo nan | kl 0.0240 | val clean 0.9419 | val adv 0.9348 | score 0.9383 | 48s
+  epoch 16 | ce 0.0142 | ppo nan | kl 0.0245 | val clean 0.9435 | val adv 0.9415 | score 0.9425 | 48s
+  epoch 17 | ce 0.0130 | ppo nan | kl 0.0240 | val clean 0.9468 | val adv 0.9393 | score 0.9431 | 48s
+  early stopping after epoch 17 (patience 8)
+  best epoch 9 | TEST: clean acc 0.9686 | clean F1 0.9602 | adv acc 0.9568 | adv F1 0.9451 | worst-of-k 0.9130 | robustness 0.9871
+  wrote /kaggle/working/runs/results/sagor_aug_ce_seed123.json (15.3 min)
