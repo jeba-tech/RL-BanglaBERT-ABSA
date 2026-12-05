@@ -66,10 +66,14 @@ Nothing is typed in by hand.
 
 ## E. Dataset version 2 (`src/fix_dataset.py`)
 
-The first paper described the reviews as collected from online platforms. They
-were **written by the author** from a list of aspect terms, opinion phrases and
-context phrases; the dataset is a controlled, semi-synthetic benchmark and is
-now described as such (`data/README_data.md`). An audit of version 1 found:
+The first paper described the reviews as collected from online platforms. In
+fact they come from two sources: some were **copied from public online
+restaurant reviews** (as written or lightly edited) and the rest were **written
+by the author** from a list of aspect terms, opinion phrases and context
+phrases. The source of each review was not recorded. The dataset is a
+controlled, partly semi-synthetic benchmark and is now described as such
+(`data/README_data.md`). (The first release of version 2 said that all reviews
+were written by the author; this was corrected on 4 December 2026.) An audit of version 1 found:
 
 | # | v1 problem | v2 fix |
 |---|---|---|

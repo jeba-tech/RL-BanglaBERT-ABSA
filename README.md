@@ -50,8 +50,11 @@ training loses clean accuracy and the selection keeps the baseline. Full tables:
 
 The data are **dataset version 2** (`src/fix_dataset.py`): Unicode NFC, 19 label
 corrections, spelling fixes and 2 duplicate validation reviews removed; see
-[`data/README_data.md`](data/README_data.md). The reviews were written by the
-author from a phrase list (a controlled, semi-synthetic benchmark).
+[`data/README_data.md`](data/README_data.md). The reviews come from two sources
+that were not recorded separately: some were copied (as written or lightly edited)
+from restaurant reviews posted publicly on online review sites, and the rest were
+written by the author from a phrase list. It is a controlled, partly semi-synthetic
+benchmark; see the data documentation for details and the ethics note.
 
 Perturbations are word-level operations in the style of EDA (Wei & Zou, 2019):
 random deletion (p = 0.10), random swap (max(1, n/8) swaps), random insertion of

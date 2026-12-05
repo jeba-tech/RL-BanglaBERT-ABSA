@@ -1,15 +1,29 @@
 # Dataset documentation
 ## Bangla restaurant reviews for aspect-based sentiment analysis (ABSA), version 2
 
-A controlled, **semi-synthetic** benchmark of short Bangla restaurant reviews.
-The reviews were **written by the author**: using a list of aspect terms,
-opinion phrases and context phrases (e.g. visiting with friends, rush hour),
-the author composed reviews at four levels of complexity. They are not a sample
-of naturally occurring online reviews. Each review is annotated with one
-**aspect category**, one **sentiment polarity** and a **complexity** level.
+A controlled, **partly semi-synthetic** benchmark of short Bangla restaurant
+reviews. The reviews come from **two sources**:
+
+- some were **copied from restaurant reviews posted publicly on online review
+  sites**, as written or lightly edited and shortened;
+- the rest were **written by the author**: using a list of aspect terms, opinion
+  phrases and context phrases (e.g. visiting with friends, rush hour), the
+  author composed reviews.
+
+The source of each review was **not recorded** when the dataset was built, so
+the two groups cannot be separated, and their sizes are not known. The dataset
+is not a representative sample of naturally occurring online reviews. Each
+review is annotated with one **aspect category**, one **sentiment polarity** and
+a **complexity** level (one of four).
+
+**Ethics and copyright.** The copied reviews were taken from public review
+sites without asking the reviewers for permission. No names, user names,
+contact details or other personal information were copied. The copied texts
+remain the work of their original writers; the dataset is shared for research
+use, so that the experiments can be checked and repeated.
 
 - **Language:** Bangla (Bengali script); **domain:** restaurant reviews
-- **Annotation:** by the author (who also wrote the reviews); single annotator
+- **Annotation:** by the author; single annotator
 - **Encoding:** all CSV files are UTF-8 with BOM (`utf-8-sig`); all texts are in Unicode NFC
 - **Size:** 4,026 reviews, 555 distinct words (punctuation removed), 7.3 words per review on average (max 18)
 
@@ -78,8 +92,8 @@ is mentioned **first**. The task is therefore single-label classification, and a
 model can solve mixed reviews by labelling the first aspect. This is a limitation.
 
 ## Known properties (please read before using the data)
-1. **Templates.** Reviews were composed from a phrase list, so sentence frames
-   recur across splits (e.g. "X ... হলেও অন্য সবকিছু ... Y"). For 26.6% of the
+1. **Templates.** Many reviews were composed from a phrase list, and sentence
+   frames recur across splits (e.g. "X ... হলেও অন্য সবকিছু ... Y"). For 26.6% of the
    test reviews the most similar training review has a character n-gram TF-IDF
    cosine similarity of at least 0.8, and a character n-gram TF-IDF + logistic-regression classifier reaches 0.83
    joint accuracy. Results measure in-template performance.
